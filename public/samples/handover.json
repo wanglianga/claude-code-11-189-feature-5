@@ -1,0 +1,94 @@
+{
+  "shift": "车站广播交班记录",
+  "recordName": "正式交班广播（八段各一分钟）",
+  "segmentSeconds": 60,
+  "totalSeconds": 480,
+  "sampleRate": 16000,
+  "channels": 1,
+  "bitsPerSample": 16,
+  "formalVersion": "R2",
+  "segments": [
+    {
+      "order": 1,
+      "id": "archive-0",
+      "file": "archive-0.wav",
+      "title": "交班开场与本班概况",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 200
+    },
+    {
+      "order": 2,
+      "id": "archive-1",
+      "file": "archive-1.wav",
+      "title": "换乘方向播报（第 2 段）",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 240
+    },
+    {
+      "order": 3,
+      "id": "archive-2",
+      "file": "archive-2.wav",
+      "title": "站台秩序与换乘提示",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 280
+    },
+    {
+      "order": 4,
+      "id": "archive-3",
+      "file": "archive-3.wav",
+      "title": "东侧通道使用说明",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 320
+    },
+    {
+      "order": 5,
+      "id": "archive-4",
+      "file": "archive-4.wav",
+      "title": "西口出站与安检提示",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 360
+    },
+    {
+      "order": 6,
+      "id": "archive-5",
+      "file": "archive-5.wav",
+      "title": "末班车时刻复核",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 400
+    },
+    {
+      "order": 7,
+      "id": "archive-6",
+      "file": "archive-6.wav",
+      "title": "设备与应急联络交接",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 440
+    },
+    {
+      "order": 8,
+      "id": "archive-7",
+      "file": "archive-7.wav",
+      "title": "交班结束语与签认",
+      "version": "R2",
+      "durationSec": 60,
+      "markerHz": 480
+    }
+  ],
+  "pendingDraft": {
+    "id": "archive-replacement",
+    "file": "archive-replacement.wav",
+    "targetOrder": 2,
+    "title": "第 2 段更正稿（与正式记录第 2 段同稿名）",
+    "version": "R3",
+    "durationSec": 60,
+    "markerHz": 760,
+    "note": "值班期间更正的同名新稿；未经补签不得进入批次，补签后只影响新批次"
+  }
+}

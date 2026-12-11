@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>断网成品 WAV 核对</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f141b; color: #e6edf5; padding: 24px; }
+    pre { background: #18212d; border: 1px solid #2c3b4f; border-radius: 8px; padding: 12px; overflow auto; }
+    button { padding: 10px 18px; font-size: 15px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <h1>断网打开实际下载的 WAV（file:// + 离线上下文）</h1>
+  <p>选择 Playwright 保存的下载文件；页面用 AudioContext 解码并按 60 秒段识别声标顺序，同时用 &lt;audio&gt; 读取可播放时长。</p>
+  <input type="file" id="file" accept=".wav,audio/wav" />
+  <button id="reload" type="button">重新选择</button>
+  <pre id="out">等待选择文件…</pre>
+  <script>
+    const ORDER_FREQS = [200, 240, 280, 320, 360, 400, 440, 480]
+    const CANDIDATES = [...ORDER_FREQS, 760, 260, 340, 520]
+
+    function goertzelPower(samples, sr, freq) {
+      const n = samples.length
+      const k = Math.round((n * freq) / sr)
+      const w = (2 * Math.PI * k) / n
+      const coeff = 2 * Math.cos(w)
+      let s1 = 0, s2 = 0
+      for (let i = 0; i < n; i++) {
+        const s0 = samples[i] + coeff * s1 - s2
+        s2 = s1
+        s1 = s0
+      }
+      const p = s1 * s1 + s2 * s2 - coeff * s1 * s2
+      return p / (n * n)
+    }
+
+    function dominantInWindow(channel, sr, startSec, winSec) {
+      const start = Math.round(startSec * sr)
+      const n = Math.round(winSec * sr)
+      const win = new Float64Array(n)
+      for (let i = 0; i < n; i++) win[i] = channel[start + i] ?? 0
+      let rms = 0
+      for (const v of win) rms += v * v
+      rms = Math.sqrt(rms / n)
+      const ranked = CANDIDATES.map((f) => ({ freq: f, power: goertzelPower(win, sr, f) })).sort((a, b) => b.power - a.power)
+      return { dominantHz: ranked[0].freq, power: Number(ranked[0].power.toFixed(6)), secondHz: ranked[1].freq, rms: Number(rms.toFixed(4)) }
+    }
+
+    async function verifyFile(file) {
+      const out = document.getElementById('out')
+      const result = { fileName: file.name, size: file.size, offline: navigator.onLine }
+      try {
+        // 1) 媒体元素打开（Blob URL，纯本地，断网可用）
+        const audioUrl = URL.createObjectURL(file)
+        const audio = new Audio()
+        audio.src = audioUrl
+        await new Promise((resolve, reject) => {
+          audio.onloadedmetadata = resolve
+          audio.onerror = () => reject(new Error('audio 元素无法加载该文件'))
+        })
+        result.audioDurationSec = Number(audio.duration.toFixed(3))
+        result.audioReadyState = audio.readyState
+        // 实际起播一小段，确认可播放（不依赖网络）
+        await audio.play().catch((e) => { result.playError = String(e) })
+        await new Promise((r) => setTimeout(r, 300))
+        result.playedCurrentTime = Number(audio.currentTime.toFixed(3))
+        audio.pause()
+
+        // 2) 解码 + 分段声标核对
+        const bytes = await file.arrayBuffer()
+        const Ctx = window.AudioContext || window.webkitAudioContext
+        const ctx = new Ctx()
+        const decoded = await ctx.decodeAudioData(bytes.slice(0))
+        result.sampleRate = decoded.sampleRate
+        result.channels = decoded.numberOfChannels
+        result.decodedDurationSec = Number(decoded.duration.toFixed(3))
+        const channel = decoded.getChannelData(0)
+        const slotCount = Math.round(decoded.duration / 60)
+        result.slots = []
+        for (let s = 0; s < slotCount; s++) {
+          const center = s * 60 + 30
+          result.slots.push({ slot: s + 1, ...dominantInWindow(channel, decoded.sampleRate, center - 2, 4) })
+        }
+        result.freqSequence = result.slots.map((s) => s.dominantHz)
+        result.ok = true
+        window.__wavVerify = result
+        out.textContent = JSON.stringify(result, null, 2)
+        URL.revokeObjectURL(audioUrl)
+        await ctx.close()
+      } catch (err) {
+        result.ok = false
+        result.error = String(err && err.stack || err)
+        window.__wavVerify = result
+        out.textContent = 'ERROR\n' + result.error + '\n' + JSON.stringify(result, null, 2)
+      }
+    }
+
+    document.getElementById('file').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0]
+      if (file) void verifyFile(file)
+    })
+    document.getElementById('reload').addEventListener('click', () => document.getElementById('file').click())
+    window.__wavVerify = null
+  </script>
+</body>
+</html>

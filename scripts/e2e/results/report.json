@@ -1,5 +1,5 @@
 {
-  "startedAt": "2026-12-10T18:40:47.374Z",
+  "startedAt": "2026-12-10T23:53:53.167Z",
   "limits": {
     "onsetMs": 1200,
     "seamMs": 90,
@@ -8,21 +8,21 @@
   "round1": {
     "state": "两段已听完",
     "activeVersion": "R2",
-    "onsetMs": 230,
+    "onsetMs": 238.69999999925494,
     "seamGapMs": 0,
-    "finishElapsedMs": 2019.2000000001863,
+    "finishElapsedMs": 2015,
     "audioBytes": 51288,
     "traces": [
       {
         "file": "R2-a.wav",
-        "ttfbMs": 106,
+        "ttfbMs": 113,
         "bytes": 25644,
         "completed": true,
         "aborted": false
       },
       {
         "file": "R2-b.wav",
-        "ttfbMs": 474,
+        "ttfbMs": 461,
         "bytes": 25644,
         "completed": true,
         "aborted": false
@@ -35,18 +35,18 @@
   },
   "round2": {
     "oldAudibleBeforeSwitch": true,
-    "r2OnsetAfterSwitchMs": 235,
+    "r2OnsetAfterSwitchMs": 314.4000000022352,
     "unplayedOld": {
       "received": 25644,
-      "played": 2400,
-      "unplayed": 23244
+      "played": 1600,
+      "unplayed": 24044
     },
     "r1FramesAfterSwitchRaw": 3,
     "r1FramesAfterSwitch": 0,
-    "audibleFramesAfterStopRaw": 2,
+    "audibleFramesAfterStopRaw": 3,
     "audibleFramesAfterStop": 0,
-    "switchAudioClock": 0.3308843537414966,
-    "stopAudioClock": 0.5804988662131519,
+    "switchAudioClock": 0.34249433106575966,
+    "stopAudioClock": 0.6704761904761904,
     "signRejected": true,
     "state": "已停止",
     "signDisabled": true,
@@ -77,7 +77,7 @@
       }
     ],
     "signaturesStillVisible": [
-      "R2稿名：换乘方向与东口入口签认时间：2026/12/10 18:40:50起声 230.0 ms｜接缝 0.0 ms"
+      "R2稿名：换乘方向与东口入口签认时间：2026/12/10 23:53:56起声 238.7 ms｜接缝 0.0 ms"
     ]
   },
   "crossChecks": {
@@ -89,7 +89,7 @@
         "bytesTotal": 25644,
         "aborted": false,
         "finished": true,
-        "startedAt": "2026-12-10T18:40:48.559Z"
+        "startedAt": "2026-12-10T23:53:54.342Z"
       },
       {
         "path": "/samples/R2-b.wav",
@@ -98,7 +98,7 @@
         "bytesTotal": 25644,
         "aborted": false,
         "finished": true,
-        "startedAt": "2026-12-10T18:40:48.559Z"
+        "startedAt": "2026-12-10T23:53:54.343Z"
       },
       {
         "path": "/samples/R1-a.wav",
@@ -107,7 +107,7 @@
         "bytesTotal": 25644,
         "aborted": false,
         "finished": true,
-        "startedAt": "2026-12-10T18:40:51.397Z"
+        "startedAt": "2026-12-10T23:53:57.198Z"
       },
       {
         "path": "/samples/R1-b.wav",
@@ -116,7 +116,7 @@
         "bytesTotal": 0,
         "aborted": true,
         "finished": false,
-        "startedAt": "2026-12-10T18:40:51.397Z"
+        "startedAt": "2026-12-10T23:53:57.198Z"
       },
       {
         "path": "/samples/R2-a.wav",
@@ -125,7 +125,7 @@
         "bytesTotal": 25644,
         "aborted": false,
         "finished": true,
-        "startedAt": "2026-12-10T18:40:51.698Z"
+        "startedAt": "2026-12-10T23:53:57.517Z"
       },
       {
         "path": "/samples/R2-b.wav",
@@ -134,7 +134,7 @@
         "bytesTotal": 0,
         "aborted": true,
         "finished": false,
-        "startedAt": "2026-12-10T18:40:51.698Z"
+        "startedAt": "2026-12-10T23:53:57.517Z"
       }
     ]
   }

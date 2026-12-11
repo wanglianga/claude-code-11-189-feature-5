@@ -1,0 +1,1018 @@
+{
+  "startedAt": "2026-12-10T23:59:38.327Z",
+  "environment": {
+    "node": "v22.14.0",
+    "cpuThrottlingRate": 4,
+    "frameBudgetMs": 180,
+    "headless": true,
+    "viewport": {
+      "width": 1280,
+      "height": 1100
+    },
+    "browserVersion": "159.0.8154.6"
+  },
+  "checks": [
+    {
+      "name": "页面无运行时错误",
+      "ok": true,
+      "detail": "none"
+    },
+    {
+      "name": "4 倍 CPU 降速已通过 CDP 施加",
+      "ok": true,
+      "detail": "rate=4，浏览器 159.0.8154.6"
+    },
+    {
+      "name": "初始名册为正式 R2 八段",
+      "ok": true,
+      "detail": "R2"
+    },
+    {
+      "name": "八段行与同名未签新稿卡片存在",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "短批制作期间第 1 段试听实际响起（200Hz 声标）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "短批成品锚点在超时内出现（可下载）",
+      "ok": true,
+      "detail": "batch=B01"
+    },
+    {
+      "name": "短批状态 done 且快照为第 1/2 段 R2（archive-0/1，200/240Hz）",
+      "ok": true,
+      "detail": "[{\"order\":1,\"file\":\"archive-0.wav\",\"version\":\"R2\",\"markerHz\":200},{\"order\":2,\"file\":\"archive-1.wav\",\"version\":\"R2\",\"markerHz\":240}]"
+    },
+    {
+      "name": "短批制作窗口任意相邻画面更新间隔 ≤ 180ms（独立 rAF 记录）",
+      "ok": true,
+      "detail": "max=83.3ms top=[83.3,83.3,66.7,66.7,50,50] frames=475"
+    },
+    {
+      "name": "短批控制台自带帧峰记录一致 ≤ 180ms",
+      "ok": true,
+      "detail": "83.3ms"
+    },
+    {
+      "name": "短批首次得到可打开成品等待已记录且合理（2s–60s）",
+      "ok": true,
+      "detail": "8139ms"
+    },
+    {
+      "name": "短批峰值内存已采样（RSS/JS 堆）",
+      "ok": true,
+      "detail": "rendererRSSPeak=192.6MB jsHeapPeak=6.6MB"
+    },
+    {
+      "name": "短批下载文件名含版号 R2 与 2 段",
+      "ok": true,
+      "detail": "交班批次_R2_2段_B01.wav"
+    },
+    {
+      "name": "断网前先做字节级核对：短批 120s / 顺序 [200,240] / 无 760",
+      "ok": true,
+      "detail": "dur=120 seq=200,240"
+    },
+    {
+      "name": "短批成品复听实际输出首段 200Hz 声标",
+      "ok": true,
+      "detail": "hz=200"
+    },
+    {
+      "name": "短批复听可再次点击停止",
+      "ok": true,
+      "detail": "stopped"
+    },
+    {
+      "name": "取消动作后批次状态立即为 cancelled",
+      "ok": true,
+      "detail": "click往返 480ms"
+    },
+    {
+      "name": "取消批次快照仍是按下时的 R2 八段（归属可追溯）",
+      "ok": true,
+      "detail": "1:archive-0.wav@R2 2:archive-1.wav@R2 3:archive-2.wav@R2 4:archive-3.wav@R2 5:archive-4.wav@R2 6:archive-5.wav@R2 7:archive-6.wav@R2 8:archive-7.wav@R2"
+    },
+    {
+      "name": "取消批次没有 artifact（Blob/URL 不存在）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "取消卡片不渲染下载锚点",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "取消卡片展示“已取消·无成品”说明",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "取消 2.5s 后仍无可用成品（不会迟到出现）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "取消窗口画面更新间隔 ≤ 180ms",
+      "ok": true,
+      "detail": "max=133.4ms"
+    },
+    {
+      "name": "换稿前当前名册仍为 R2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "补签前换稿批快照第 2 段为正式 archive-1/R2/240Hz",
+      "ok": true,
+      "detail": "{\"order\":2,\"id\":\"archive-1\",\"file\":\"archive-1.wav\",\"title\":\"换乘方向播报（第 2 段）\",\"version\":\"R2\",\"durationSec\":60,\"markerHz\":240}"
+    },
+    {
+      "name": "补签后当前名册第 2 段切换为 archive-replacement/R3/760Hz，版号 R3",
+      "ok": true,
+      "detail": "{\"recordVersion\":\"R3\",\"order2\":{\"file\":\"archive-replacement.wav\",\"version\":\"R3\",\"hz\":760}}"
+    },
+    {
+      "name": "补签动作不改变进行中批次的冻结快照（旧批不夹新稿）",
+      "ok": true,
+      "detail": "{\"order\":2,\"id\":\"archive-1\",\"file\":\"archive-1.wav\",\"title\":\"换乘方向播报（第 2 段）\",\"version\":\"R2\",\"durationSec\":60,\"markerHz\":240}"
+    },
+    {
+      "name": "换稿批正常完成并出现下载锚点",
+      "ok": true,
+      "detail": "wait=32262ms"
+    },
+    {
+      "name": "换稿批制作窗口帧间隔 ≤ 180ms",
+      "ok": true,
+      "detail": "max=83.4ms top=[83.4,83.3,83.2,66.8,66.6,50.1]"
+    },
+    {
+      "name": "换稿批下载文件名仍为 R2（批次归属按下制作时版号）",
+      "ok": true,
+      "detail": "交班批次_R2_8段_B03.wav"
+    },
+    {
+      "name": "换稿批实际下载 WAV：480s、八段顺序 200→480、无 760 新稿混入",
+      "ok": true,
+      "detail": "seq=200,240,280,320,360,400,440,480 dur=480"
+    },
+    {
+      "name": "换稿批卡片快照标注第 2 段为 archive-1.wav/R2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "整班制作前试听第 1 段已响起（同一窗口边试听边制作）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "制作中点击停止后试听状态为 stopped（停止按钮在制作负载下仍可达可用）",
+      "ok": true,
+      "detail": "click往返 115ms"
+    },
+    {
+      "name": "停止后无补播（AudioContext 音频时钟严格判定有声完整窗=0）",
+      "ok": true,
+      "detail": "音频时钟窗=0 performance原始=0"
+    },
+    {
+      "name": "整班批在停止试听后仍正常完成（制作不受停止影响）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "整班快照为补签后 R3 名册：第 2 段 archive-replacement/760，其余顺序段不变",
+      "ok": true,
+      "detail": "[\"1:archive-0.wav@200\",\"2:archive-replacement.wav@760\",\"3:archive-2.wav@280\",\"4:archive-3.wav@320\",\"5:archive-4.wav@360\",\"6:archive-5.wav@400\",\"7:archive-6.wav@440\",\"8:archive-7.wav@480\"]"
+    },
+    {
+      "name": "整班制作窗口（含中途停止点击）任意相邻画面更新 ≤ 180ms",
+      "ok": true,
+      "detail": "max=66.7ms top=[66.7,66.6,50,33.3,33.3,16.8]"
+    },
+    {
+      "name": "整班控制台帧峰记录 ≤ 180ms",
+      "ok": true,
+      "detail": "66.6ms"
+    },
+    {
+      "name": "整班首次得到可打开成品等待已记录且合理（10s–90s）",
+      "ok": true,
+      "detail": "31882ms"
+    },
+    {
+      "name": "整班峰值内存已采样（RSS/JS 堆）",
+      "ok": true,
+      "detail": "rendererRSSPeak=253.7MB jsHeapPeak=6MB"
+    },
+    {
+      "name": "整班峰值内存高于短批（八段产物/缓冲更多）——仅记录趋势",
+      "ok": true,
+      "detail": "短批RSS峰=192.6MB 整班RSS峰=253.7MB"
+    },
+    {
+      "name": "整班下载文件名含 R3 与 8 段",
+      "ok": true,
+      "detail": "交班批次_R3_8段_B04.wav"
+    },
+    {
+      "name": "重开整班实际下载 WAV：480s、次序 [200,760,280..480]、第2段确为 R3 新稿",
+      "ok": true,
+      "detail": "seq=200,760,280,320,360,400,440,480"
+    },
+    {
+      "name": "整班成品复听输出首段 200Hz（成品可在页面内复听）",
+      "ok": true,
+      "detail": "hz=200"
+    },
+    {
+      "name": "整班复听可停止",
+      "ok": true,
+      "detail": "stopped"
+    },
+    {
+      "name": "短批：离线上下文确实断网（localhost 不可达）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "短批：断网浏览器打开下载文件并解码，时长 120s、次序 [200,240]",
+      "ok": true,
+      "detail": "audioDur=120 seq=[200,240] native={\"error\":\"page.waitForFunction: Timeout 20000ms exceeded.\"}"
+    },
+    {
+      "name": "换稿批：断网打开下载文件，480s 且八段顺序正确（R2 归属）",
+      "ok": true,
+      "detail": "seq=[200,240,280,320,360,400,440,480] native={\"error\":\"page.waitForFunction: Timeout 20000ms exceeded.\"}"
+    },
+    {
+      "name": "整班 R3：断网打开下载文件，480s 且次序含第 2 段 760Hz 新稿",
+      "ok": true,
+      "detail": "seq=[200,760,280,320,360,400,440,480] native={\"error\":\"page.waitForFunction: Timeout 20000ms exceeded.\"}"
+    },
+    {
+      "name": "本会话共 4 个批次（短批/取消/换稿/重开整班）",
+      "ok": true,
+      "detail": "B01:done:R2:2段 | B02:cancelled:R2:8段 | B03:done:R2:8段 | B04:done:R3:8段"
+    },
+    {
+      "name": "B01 短批 done/R2/2 段且有成品",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B02 取消 cancelled 且无成品",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B03 换稿批 done/R2/8 段（补签发生在其制作中，归属旧稿）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "B04 重开整班 done/R3/8 段且第 2 段为替换新稿",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "三个成品批次的 Blob 下载地址互不相同（成品各自归属）",
+      "ok": true,
+      "detail": "3 个成品"
+    },
+    {
+      "name": "DOM 中下载锚点恰好 3 个（取消批无锚点）",
+      "ok": true,
+      "detail": "anchors=3"
+    },
+    {
+      "name": "服务端仅出现交班 archive 样本请求（未拉取无关音频）",
+      "ok": true,
+      "detail": "/samples/archive-0.wav, /samples/archive-1.wav, /samples/archive-2.wav, /samples/archive-3.wav, /samples/archive-4.wav, /samples/archive-5.wav, /samples/archive-6.wav, /samples/archive-7.wav, /samples/archive-replacement.wav"
+    },
+    {
+      "name": "取消场景在服务端留下 archive-1.wav 中止记录",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "R3 替换稿仅在重开整班批次中完整拉取 1 次（补签本身不取音）",
+      "ok": true,
+      "detail": "replacement 完成 1 次"
+    },
+    {
+      "name": "archive-0 完整请求 5 次（短批/短试听/取消批首段/换稿批/整班批；整班试听命中解码缓存）",
+      "ok": true,
+      "detail": "实际 5 次"
+    },
+    {
+      "name": "archive-1 完整请求 2 次（短批+换稿批），取消批那次中止",
+      "ok": true,
+      "detail": "完整 2 次"
+    },
+    {
+      "name": "archive-2 由换稿批与 R3 整班各完整拉取一次（共 2）",
+      "ok": true,
+      "detail": "实际 2"
+    },
+    {
+      "name": "archive-3 由换稿批与 R3 整班各完整拉取一次（共 2）",
+      "ok": true,
+      "detail": "实际 2"
+    },
+    {
+      "name": "archive-4 由换稿批与 R3 整班各完整拉取一次（共 2）",
+      "ok": true,
+      "detail": "实际 2"
+    },
+    {
+      "name": "archive-5 由换稿批与 R3 整班各完整拉取一次（共 2）",
+      "ok": true,
+      "detail": "实际 2"
+    },
+    {
+      "name": "archive-6 由换稿批与 R3 整班各完整拉取一次（共 2）",
+      "ok": true,
+      "detail": "实际 2"
+    },
+    {
+      "name": "archive-7 由换稿批与 R3 整班各完整拉取一次（共 2）",
+      "ok": true,
+      "detail": "实际 2"
+    }
+  ],
+  "scenarios": {
+    "shortDownload": {
+      "suggested": "交班批次_R2_2段_B01.wav",
+      "analysis": {
+        "sizeBytes": 3840044,
+        "durationSec": 120,
+        "freqSequence": [
+          200,
+          240
+        ],
+        "slots": [
+          {
+            "slot": 1,
+            "hz": 200,
+            "confident": true
+          },
+          {
+            "slot": 2,
+            "hz": 240,
+            "confident": true
+          }
+        ]
+      }
+    },
+    "cancel": {
+      "id": "B02",
+      "doneSegmentsAtCancel": 1,
+      "ack": true,
+      "clickWallMs": 480,
+      "frames": {
+        "frames": 260,
+        "maxGapMs": 133.4,
+        "overBudget": 0,
+        "top": [
+          133.4,
+          83.3,
+          66.7,
+          66.7,
+          50,
+          49.9
+        ]
+      },
+      "card": {
+        "status": "cancelled",
+        "artifact": null,
+        "frameMax": 83.3,
+        "items": [
+          "1:archive-0.wav@R2",
+          "2:archive-1.wav@R2",
+          "3:archive-2.wav@R2",
+          "4:archive-3.wav@R2",
+          "5:archive-4.wav@R2",
+          "6:archive-5.wav@R2",
+          "7:archive-6.wav@R2",
+          "8:archive-7.wav@R2"
+        ]
+      }
+    },
+    "swap": {
+      "id": "B03",
+      "segAtSign": 2,
+      "status": "done",
+      "version": "R2",
+      "waitMs": 32262,
+      "appFrameMax": 83.4,
+      "frames": {
+        "frames": 1902,
+        "maxGapMs": 83.4,
+        "overBudget": 0,
+        "top": [
+          83.4,
+          83.3,
+          83.2,
+          66.8,
+          66.6,
+          50.1
+        ]
+      },
+      "analysis": {
+        "suggested": "交班批次_R2_8段_B03.wav",
+        "durationSec": 480,
+        "freqSequence": [
+          200,
+          240,
+          280,
+          320,
+          360,
+          400,
+          440,
+          480
+        ],
+        "problems": []
+      }
+    },
+    "reopenFull": {
+      "id": "B04",
+      "suggested": "交班批次_R3_8段_B04.wav",
+      "analysis": {
+        "sizeBytes": 15360044,
+        "durationSec": 480,
+        "freqSequence": [
+          200,
+          760,
+          280,
+          320,
+          360,
+          400,
+          440,
+          480
+        ],
+        "slots": [
+          {
+            "slot": 1,
+            "hz": 200,
+            "confident": true
+          },
+          {
+            "slot": 2,
+            "hz": 760,
+            "confident": true
+          },
+          {
+            "slot": 3,
+            "hz": 280,
+            "confident": true
+          },
+          {
+            "slot": 4,
+            "hz": 320,
+            "confident": true
+          },
+          {
+            "slot": 5,
+            "hz": 360,
+            "confident": true
+          },
+          {
+            "slot": 6,
+            "hz": 400,
+            "confident": true
+          },
+          {
+            "slot": 7,
+            "hz": 440,
+            "confident": true
+          },
+          {
+            "slot": 8,
+            "hz": 480,
+            "confident": true
+          }
+        ],
+        "slotPower": [
+          {
+            "slot": 1,
+            "orderFreq": 200,
+            "pOrder": 0.062497,
+            "p240": 0,
+            "p760": 0
+          },
+          {
+            "slot": 2,
+            "orderFreq": 240,
+            "pOrder": 0,
+            "p240": 0,
+            "p760": 0.062496
+          },
+          {
+            "slot": 3,
+            "orderFreq": 280,
+            "pOrder": 0.062496,
+            "p240": 0,
+            "p760": 0
+          },
+          {
+            "slot": 4,
+            "orderFreq": 320,
+            "pOrder": 0.062496,
+            "p240": 0,
+            "p760": 0
+          },
+          {
+            "slot": 5,
+            "orderFreq": 360,
+            "pOrder": 0.062496,
+            "p240": 0,
+            "p760": 0
+          },
+          {
+            "slot": 6,
+            "orderFreq": 400,
+            "pOrder": 0.062499,
+            "p240": 0,
+            "p760": 0
+          },
+          {
+            "slot": 7,
+            "orderFreq": 440,
+            "pOrder": 0.062496,
+            "p240": 0,
+            "p760": 0
+          },
+          {
+            "slot": 8,
+            "orderFreq": 480,
+            "pOrder": 0.062496,
+            "p240": 0,
+            "p760": 0
+          }
+        ]
+      },
+      "problems": []
+    },
+    "offlineShort": {
+      "netBlocked": true,
+      "seqOk": true,
+      "durOk": true,
+      "freqSequence": [
+        200,
+        240
+      ],
+      "audioDuration": 120,
+      "decodedDuration": 120,
+      "nativeOpen": {
+        "error": "page.waitForFunction: Timeout 20000ms exceeded."
+      },
+      "ok": true
+    },
+    "offlineSwap": {
+      "netBlocked": true,
+      "seqOk": true,
+      "durOk": true,
+      "freqSequence": [
+        200,
+        240,
+        280,
+        320,
+        360,
+        400,
+        440,
+        480
+      ],
+      "audioDuration": 480,
+      "nativeOpen": {
+        "error": "page.waitForFunction: Timeout 20000ms exceeded."
+      },
+      "ok": true
+    },
+    "offlineFull": {
+      "netBlocked": true,
+      "seqOk": true,
+      "durOk": true,
+      "freqSequence": [
+        200,
+        760,
+        280,
+        320,
+        360,
+        400,
+        440,
+        480
+      ],
+      "audioDuration": 480,
+      "nativeOpen": {
+        "error": "page.waitForFunction: Timeout 20000ms exceeded."
+      },
+      "ok": true
+    },
+    "allBatches": [
+      {
+        "id": "B01",
+        "status": "done",
+        "version": "R2",
+        "kind": "short",
+        "n": 2,
+        "files": [
+          "archive-0.wav",
+          "archive-1.wav"
+        ],
+        "hasArtifact": true,
+        "downloadName": "交班批次_R2_2段_B01.wav",
+        "href": "blob:http://127.0.0.1:8765/134e6ea3-c9ef-4fbd-b796-b3ede16ca2e0"
+      },
+      {
+        "id": "B02",
+        "status": "cancelled",
+        "version": "R2",
+        "kind": "full",
+        "n": 8,
+        "files": [
+          "archive-0.wav",
+          "archive-1.wav",
+          "archive-2.wav",
+          "archive-3.wav",
+          "archive-4.wav",
+          "archive-5.wav",
+          "archive-6.wav",
+          "archive-7.wav"
+        ],
+        "hasArtifact": false,
+        "downloadName": null,
+        "href": null
+      },
+      {
+        "id": "B03",
+        "status": "done",
+        "version": "R2",
+        "kind": "full",
+        "n": 8,
+        "files": [
+          "archive-0.wav",
+          "archive-1.wav",
+          "archive-2.wav",
+          "archive-3.wav",
+          "archive-4.wav",
+          "archive-5.wav",
+          "archive-6.wav",
+          "archive-7.wav"
+        ],
+        "hasArtifact": true,
+        "downloadName": "交班批次_R2_8段_B03.wav",
+        "href": "blob:http://127.0.0.1:8765/d0a9c3f1-5d0c-4b31-ad98-83e0ce6c8ba1"
+      },
+      {
+        "id": "B04",
+        "status": "done",
+        "version": "R3",
+        "kind": "full",
+        "n": 8,
+        "files": [
+          "archive-0.wav",
+          "archive-replacement.wav",
+          "archive-2.wav",
+          "archive-3.wav",
+          "archive-4.wav",
+          "archive-5.wav",
+          "archive-6.wav",
+          "archive-7.wav"
+        ],
+        "hasArtifact": true,
+        "downloadName": "交班批次_R3_8段_B04.wav",
+        "href": "blob:http://127.0.0.1:8765/6b57920e-7304-4ed9-b2c0-84d44f3165c0"
+      }
+    ],
+    "serverLog": [
+      {
+        "path": "/samples/archive-0.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-10T23:59:40.287Z"
+      },
+      {
+        "path": "/samples/archive-0.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-10T23:59:40.520Z"
+      },
+      {
+        "path": "/samples/archive-1.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-10T23:59:44.346Z"
+      },
+      {
+        "path": "/samples/archive-0.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-10T23:59:49.411Z"
+      },
+      {
+        "path": "/samples/archive-1.wav",
+        "ttfbMs": 100,
+        "bytesSent": 212992,
+        "bytesTotal": 1920044,
+        "aborted": true,
+        "finished": false,
+        "startedAt": "2026-12-10T23:59:53.478Z"
+      },
+      {
+        "path": "/samples/archive-0.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-10T23:59:56.841Z"
+      },
+      {
+        "path": "/samples/archive-1.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:00.821Z"
+      },
+      {
+        "path": "/samples/archive-2.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:05.193Z"
+      },
+      {
+        "path": "/samples/archive-3.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:09.158Z"
+      },
+      {
+        "path": "/samples/archive-4.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:13.143Z"
+      },
+      {
+        "path": "/samples/archive-5.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:17.141Z"
+      },
+      {
+        "path": "/samples/archive-6.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:21.141Z"
+      },
+      {
+        "path": "/samples/archive-7.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:25.121Z"
+      },
+      {
+        "path": "/samples/archive-0.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:30.122Z"
+      },
+      {
+        "path": "/samples/archive-replacement.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:34.069Z"
+      },
+      {
+        "path": "/samples/archive-2.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:38.040Z"
+      },
+      {
+        "path": "/samples/archive-3.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:42.043Z"
+      },
+      {
+        "path": "/samples/archive-4.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:46.054Z"
+      },
+      {
+        "path": "/samples/archive-5.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:50.060Z"
+      },
+      {
+        "path": "/samples/archive-6.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:54.034Z"
+      },
+      {
+        "path": "/samples/archive-7.wav",
+        "ttfbMs": 100,
+        "bytesSent": 1920044,
+        "bytesTotal": 1920044,
+        "aborted": false,
+        "finished": true,
+        "startedAt": "2026-12-11T00:00:57.992Z"
+      }
+    ],
+    "screenshot": "scripts/e2e/results/batch-console-final.png"
+  },
+  "measured": {
+    "short": {
+      "status": "done",
+      "version": "R2",
+      "waitMs": 8139,
+      "appFrameMax": 83.3,
+      "items": [
+        {
+          "order": 1,
+          "file": "archive-0.wav",
+          "version": "R2",
+          "markerHz": 200
+        },
+        {
+          "order": 2,
+          "file": "archive-1.wav",
+          "version": "R2",
+          "markerHz": 240
+        }
+      ],
+      "domWindowMs": 8354,
+      "frames": {
+        "frames": 475,
+        "maxGapMs": 83.3,
+        "overBudget": 0,
+        "top": [
+          83.3,
+          83.3,
+          66.7,
+          66.7,
+          50,
+          50
+        ]
+      },
+      "memory": {
+        "rssMaxPeakMB": 192.6,
+        "rssSumPeakMB": 653.1,
+        "samples": 34,
+        "heapPeakMB": 6.6
+      }
+    },
+    "full": {
+      "status": "done",
+      "version": "R3",
+      "waitMs": 31882,
+      "appFrameMax": 66.6,
+      "items": [
+        {
+          "order": 1,
+          "file": "archive-0.wav",
+          "version": "R2",
+          "markerHz": 200
+        },
+        {
+          "order": 2,
+          "file": "archive-replacement.wav",
+          "version": "R3",
+          "markerHz": 760
+        },
+        {
+          "order": 3,
+          "file": "archive-2.wav",
+          "version": "R2",
+          "markerHz": 280
+        },
+        {
+          "order": 4,
+          "file": "archive-3.wav",
+          "version": "R2",
+          "markerHz": 320
+        },
+        {
+          "order": 5,
+          "file": "archive-4.wav",
+          "version": "R2",
+          "markerHz": 360
+        },
+        {
+          "order": 6,
+          "file": "archive-5.wav",
+          "version": "R2",
+          "markerHz": 400
+        },
+        {
+          "order": 7,
+          "file": "archive-6.wav",
+          "version": "R2",
+          "markerHz": 440
+        },
+        {
+          "order": 8,
+          "file": "archive-7.wav",
+          "version": "R2",
+          "markerHz": 480
+        }
+      ],
+      "domWindowMs": 31951,
+      "frames": {
+        "frames": 1908,
+        "maxGapMs": 66.7,
+        "overBudget": 0,
+        "top": [
+          66.7,
+          66.6,
+          50,
+          33.3,
+          33.3,
+          16.8
+        ]
+      },
+      "stop": {
+        "status": "stopped",
+        "stopClock": 61.410975056689345,
+        "audibleAfterByAudioClock": 0,
+        "rawAudibleAfter": 0,
+        "clickWallMs": 115,
+        "segAtStop": 3
+      },
+      "memory": {
+        "rssMaxPeakMB": 253.7,
+        "rssSumPeakMB": 755.8,
+        "samples": 127,
+        "heapPeakMB": 6
+      }
+    },
+    "budgetWindowMaxGapMs": 133.4,
+    "sessionRafMaxGapMsOutsideWindows": 216.7
+  },
+  "failures": [],
+  "finishedAt": "2026-12-11T00:02:08.936Z"
+}

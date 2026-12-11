@@ -1,6 +1,8 @@
 import { useSyncExternalStore, useState } from 'react'
 import type { AuditionEngine } from './audio/engine'
+import type { HandoverConsole } from './audio/handover'
 import type { EngineSnapshot, Manifest } from './audio/types'
+import { HandoverPanel } from './HandoverPanel'
 
 const STATE_TEXT: Record<EngineSnapshot['state'], string> = {
   idle: '待校听',
@@ -14,7 +16,7 @@ function formatClock(ms: number): string {
   return new Date(ms).toLocaleString('zh-CN', { hour12: false })
 }
 
-export function App({ engine, manifest }: { engine: AuditionEngine; manifest: Manifest }) {
+export function App({ engine, manifest, handover }: { engine: AuditionEngine; manifest: Manifest; handover: HandoverConsole }) {
   const snap = useSyncExternalStore(engine.subscribe, engine.getSnapshot)
   const signable = snap.signableVersion !== null && snap.state === 'finished'
   // 读稿门控：未勾选确认前，两个试听按钮一律禁用
@@ -80,13 +82,15 @@ export function App({ engine, manifest }: { engine: AuditionEngine; manifest: Ma
         {snap.lastReject && <p className="reject" role="alert" data-testid="reject">{snap.lastReject}</p>}
       </section>
 
+      <HandoverPanel console={handover} />
+
       <section className="card" aria-label="实时声学监测">
-        <h2>③ 输出实测（AudioWorklet 旁路表，25ms 一帧）</h2>
+        <h2>④ 输出实测（AudioWorklet 旁路表，25ms 一帧）</h2>
         <MeterStrip engine={engine} />
       </section>
 
       <section className="card" aria-label="音频抓取轨迹">
-        <h2>④ 网络抓取轨迹（字节级计量）</h2>
+        <h2>⑤ 网络抓取轨迹（字节级计量）</h2>
         <table className="traces" data-testid="traces">
           <thead>
             <tr><th>文件</th><th>版本/段</th><th>TTFB</th><th>已收字节</th><th>完整</th><th>中止</th></tr>
@@ -110,7 +114,7 @@ export function App({ engine, manifest }: { engine: AuditionEngine; manifest: Ma
       </section>
 
       <section className="card" aria-label="签认回查">
-        <h2>⑤ 签认记录（本机持久化，可回查）</h2>
+        <h2>⑥ 试听签认记录（本机持久化，可回查）</h2>
         {snap.signatures.length === 0 ? (
           <p className="muted">暂无签认</p>
         ) : (

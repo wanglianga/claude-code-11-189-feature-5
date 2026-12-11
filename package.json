@@ -10,6 +10,7 @@
     "serve:release": "node server/throttle-server.mjs",
     "gen:samples": "node scripts/generate-samples.mjs",
     "test:e2e": "node scripts/e2e/run.mjs",
+    "test:batch": "node scripts/e2e/batch-run.mjs",
     "shot": "node scripts/e2e/screenshot.mjs"
   },
   "dependencies": {
